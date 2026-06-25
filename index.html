@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Planner Investasi Bulanan — Jujur Finansial</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #ffffff; --bg2: #f7f7f5; --bg3: #f0efe9;
+    --text: #1a1a18; --text2: #6b6b67; --text3: #9b9b96;
+    --border: rgba(0,0,0,0.10); --border2: rgba(0,0,0,0.18);
+    --radius-md: 8px; --radius-lg: 12px; --radius-xl: 16px;
+    --teal-50:   #E1F5EE; --teal-100: #9FE1CB; --teal-200: #5DCAA5;
+    --teal-400:  #1D9E75; --teal-600: #0F6E56; --teal-800: #085041; --teal-900: #04342C;
+    --purple-50: #EEEDFE; --purple-200: #AFA9EC; --purple-400: #7F77DD;
+    --purple-600: #534AB7; --purple-800: #3C3489;
+    --green-50:  #EAF3DE; --green-400: #639922; --green-600: #3B6D11; --green-border: #97C459;
+    --amber-50:  #FAEEDA; --amber-600: #854F0B; --amber-border: #EF9F27;
+    --red-50:    #FCEBEB; --red-600:   #A32D2D; --red-border:   #F09595;
+    --gray-400:  #888780; --gray-200: #B4B2A9;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1e1e1c; --bg2: #2a2a27; --bg3: #232320;
+      --text: #f0efe9; --text2: #a0a09a; --text3: #6b6b67;
+      --border: rgba(255,255,255,0.10); --border2: rgba(255,255,255,0.20);
+      --teal-50:   #04342C; --teal-100: #085041; --teal-200: #0F6E56;
+      --teal-400:  #1D9E75; --teal-600: #5DCAA5; --teal-800: #9FE1CB; --teal-900: #E1F5EE;
+      --purple-50: #26215C; --purple-200: #534AB7; --purple-400: #7F77DD;
+      --purple-600: #AFA9EC; --purple-800: #CECBF6;
+      --green-50:  #173404; --green-400: #97C459; --green-600: #C0DD97; --green-border: #3B6D11;
+      --amber-50:  #412402; --amber-600: #FAC775; --amber-border: #854F0B;
+      --red-50:    #501313; --red-600:   #F7C1C1; --red-border:   #A32D2D;
+      --gray-200:  #5F5E5A; --gray-400: #888780;
+    }
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: var(--bg3); color: var(--text);
+    min-height: 100vh; padding: 2rem 1rem 4rem; font-size: 15px; line-height: 1.6;
+  }
+
+  .page { max-width: 720px; margin: 0 auto; }
+
+  .header {
+    text-align: center; background: var(--bg); border: 0.5px solid var(--border);
+    border-radius: var(--radius-xl); padding: 2rem 1.5rem 1.5rem; margin-bottom: 1.25rem;
+  }
+  .header-tag { font-size: 11px; color: var(--text3); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 10px; }
+  .header h1 { font-size: 22px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+  .header p { font-size: 14px; color: var(--text2); }
+
+  .section {
+    background: var(--bg); border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg); padding: 1.25rem; margin-bottom: 1rem;
+  }
+  .section-title {
+    font-size: 12px; font-weight: 600; color: var(--text2);
+    text-transform: uppercase; letter-spacing: .07em;
+    margin-bottom: 1rem; display: flex; align-items: center; gap: 6px;
+  }
+  .section-title svg { opacity: .6; flex-shrink: 0; }
+
+  .row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; flex-wrap: wrap; }
+  .row-label { flex: 1; min-width: 180px; }
+  .row-label span { font-size: 14px; color: var(--text); display: block; }
+  .row-label small { font-size: 12px; color: var(--text3); }
+  .input-wrap { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+  .prefix { font-size: 13px; color: var(--text2); }
+
+  input[type="number"] {
+    width: 160px; padding: 7px 10px; font-size: 14px;
+    border: 0.5px solid var(--border2); border-radius: var(--radius-md);
+    background: var(--bg2); color: var(--text);
+    text-align: right; -moz-appearance: textfield; transition: border-color .15s;
+  }
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; }
+  input[type="number"]:focus { outline: none; border-color: var(--teal-400); }
+
+  .slider-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .slider-row label { font-size: 13px; color: var(--text2); flex: 0 0 180px; }
+  input[type="range"] { flex: 1; height: 4px; accent-color: var(--teal-400); cursor: pointer; }
+  .slider-val { font-size: 14px; font-weight: 600; color: var(--text); min-width: 56px; text-align: right; }
+
+  .ins-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+  .ins-btn {
+    padding: 10px 8px; text-align: center; border: 0.5px solid var(--border2);
+    border-radius: var(--radius-md); cursor: pointer; background: var(--bg2); transition: all .15s;
+  }
+  .ins-btn:hover { background: var(--bg3); }
+  .ins-btn.active { background: var(--teal-50); border-color: var(--teal-200); }
+  .ins-btn-title { font-size: 13px; font-weight: 600; color: var(--text); }
+  .ins-btn.active .ins-btn-title { color: var(--teal-800); }
+  .ins-btn-rate { font-size: 11px; color: var(--text3); margin-top: 3px; }
+  .ins-btn.active .ins-btn-rate { color: var(--teal-600); }
+  .ins-tip { font-size: 12px; color: var(--text3); line-height: 1.5; margin-top: 4px; }
+
+  .result-box {
+    background: var(--teal-50); border: 0.5px solid var(--teal-200);
+    border-radius: var(--radius-lg); padding: 1.25rem; margin-bottom: 1rem;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;
+  }
+  .res-label { font-size: 11px; font-weight: 600; color: var(--teal-600); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 6px; }
+  .res-amount { font-size: 22px; font-weight: 700; color: var(--teal-800); }
+  .res-sub { font-size: 12px; color: var(--teal-400); margin-top: 3px; }
+
+  .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 1rem; }
+  .metric { background: var(--bg2); border-radius: var(--radius-md); padding: 12px 14px; }
+  .metric-label { font-size: 12px; color: var(--text2); margin-bottom: 4px; }
+  .metric-value { font-size: 16px; font-weight: 600; color: var(--text); }
+  .metric-sub { font-size: 11px; color: var(--text3); margin-top: 2px; }
+
+  .legend { display: flex; gap: 16px; margin-bottom: 10px; flex-wrap: wrap; }
+  .legend-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text2); }
+  .legend-box { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+
+  .tl-header {
+    display: grid; grid-template-columns: 56px 1fr 1fr 1fr 80px;
+    gap: 8px; font-size: 11px; font-weight: 600; color: var(--text2);
+    padding-bottom: 8px; border-bottom: 0.5px solid var(--border2); margin-bottom: 4px;
+  }
+  .tl-header span:not(:first-child) { text-align: right; }
+  .tl-header span:last-child { text-align: left; }
+  .tl-row {
+    display: grid; grid-template-columns: 56px 1fr 1fr 1fr 80px;
+    gap: 8px; align-items: center; padding: 8px 0;
+    border-bottom: 0.5px solid var(--border); font-size: 13px;
+  }
+  .tl-row:last-child { border-bottom: none; }
+  .tl-year { color: var(--text2); }
+  .tl-num { text-align: right; font-weight: 500; color: var(--text); }
+  .tl-gain { text-align: right; font-weight: 500; color: var(--teal-600); }
+  .tl-bar-wrap { display: flex; flex-direction: column; gap: 2px; }
+  .tl-bar { height: 6px; background: var(--bg2); border-radius: 3px; overflow: hidden; }
+  .tl-fill-modal { height: 100%; border-radius: 3px; background: var(--gray-200); }
+  .tl-fill-gain  { height: 100%; border-radius: 3px; background: var(--teal-400); }
+
+  .tips-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .tip-card { background: var(--bg2); border-radius: var(--radius-md); padding: 12px 14px; }
+  .tip-icon { font-size: 20px; margin-bottom: 6px; }
+  .tip-title { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+  .tip-body { font-size: 12px; color: var(--text2); line-height: 1.5; }
+
+  .verdict { border-radius: var(--radius-lg); padding: 1rem 1.25rem; margin-top: 1rem; }
+  .verdict-title { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  .verdict-body { font-size: 13px; line-height: 1.6; }
+
+  .footer { text-align: center; margin-top: 2rem; font-size: 12px; color: var(--text3); }
+  .footer a { color: var(--teal-400); text-decoration: none; }
+  .footer a:hover { text-decoration: underline; }
+
+  @media (max-width: 560px) {
+    .ins-grid { grid-template-columns: repeat(2, 1fr); }
+    .result-box { grid-template-columns: 1fr; }
+    .metrics { grid-template-columns: 1fr 1fr; }
+    .tips-grid { grid-template-columns: 1fr; }
+    .tl-header, .tl-row { grid-template-columns: 48px 1fr 1fr 60px; }
+    .tl-header span:nth-child(3), .tl-row .tl-num:nth-child(3) { display: none; }
+    input[type="number"] { width: 130px; }
+    .slider-row label { flex: 0 0 140px; }
+  }
+
+  @media print {
+    body { background: #fff; padding: 0; }
+    .section { break-inside: avoid; }
+    input[type="range"] { display: none; }
+    .ins-btn:not(.active) { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <p class="header-tag">Jujur Finansial · Tool #4 dari 4</p>
+    <h1>Planner Investasi Bulanan</h1>
+    <p>Simulasikan pertumbuhan investasimu dengan kekuatan bunga majemuk — lihat berapa hasilnya dalam 5, 10, atau 20 tahun.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-title">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      Parameter investasi
+    </div>
+    <div class="row">
+      <div class="row-label">
+        <span>Modal awal (opsional)</span>
+        <small>Dana yang langsung diinvestasikan sekarang</small>
+      </div>
+      <div class="input-wrap">
+        <span class="prefix">Rp</span>
+        <input type="number" id="modal" value="1000000" min="0" step="100000" oninput="update()">
+      </div>
+    </div>
+    <div class="row">
+      <div class="row-label">
+        <span>Investasi rutin per bulan</span>
+        <small>Jumlah yang disisihkan setiap bulan secara konsisten</small>
+      </div>
+      <div class="input-wrap">
+        <span class="prefix">Rp</span>
+        <input type="number" id="rutin" value="500000" min="0" step="50000" oninput="update()">
+      </div>
+    </div>
+    <div class="slider-row">
+      <label for="tahun">Jangka waktu</label>
+      <input type="range" id="tahun" min="1" max="30" value="10" step="1" oninput="update()">
+      <span class="slider-val" id="tahun-label">10 tahun</span>
+    </div>
+    <div class="slider-row">
+      <label for="ret">Return per tahun</label>
+      <input type="range" id="ret" min="3" max="25" value="12" step="1" oninput="update()">
+      <span class="slider-val" id="ret-label">12%/thn</span>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+      Pilih instrumen investasi
+    </div>
+    <div class="ins-grid" id="ins-grid"></div>
+    <p class="ins-tip" id="ins-tip"></p>
+  </div>
+
+  <div class="result-box">
+    <div>
+      <div class="res-label">Nilai akhir investasi</div>
+      <div class="res-amount" id="r-total">Rp 0</div>
+      <div class="res-sub" id="r-sub">dalam 0 tahun</div>
+    </div>
+    <div>
+      <div class="res-label">Total modal disetor</div>
+      <div class="res-amount" id="r-modal">Rp 0</div>
+      <div class="res-sub">modal awal + setoran rutin</div>
+    </div>
+    <div>
+      <div class="res-label">Keuntungan bunga majemuk</div>
+      <div class="res-amount" id="r-gain">Rp 0</div>
+      <div class="res-sub" id="r-gain-pct">0× dari modal</div>
+    </div>
+  </div>
+
+  <div class="metrics">
+    <div class="metric">
+      <div class="metric-label">Nilai di 5 tahun</div>
+      <div class="metric-value" id="m-5">—</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label">Nilai di 10 tahun</div>
+      <div class="metric-value" id="m-10">—</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label">Nilai di 20 tahun</div>
+      <div class="metric-value" id="m-20">—</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label">Uang berlipat dalam</div>
+      <div class="metric-value" id="m-double">— thn</div>
+      <div class="metric-sub">Rule of 72</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      Proyeksi pertumbuhan per tahun
+    </div>
+    <div class="legend">
+      <span class="legend-item"><span class="legend-box" style="background:#B4B2A9;"></span>Modal disetor</span>
+      <span class="legend-item"><span class="legend-box" style="background:#1D9E75;"></span>Keuntungan bunga majemuk</span>
+    </div>
+    <div style="position:relative;width:100%;height:240px;">
+      <canvas id="growth-chart"
+        role="img"
+        aria-label="Grafik batang bertumpuk yang menampilkan pertumbuhan investasi per tahun, membandingkan modal disetor dengan keuntungan bunga majemuk">
+        Data grafik pertumbuhan investasi akan tampil setelah halaman dimuat.
+      </canvas>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+      Tabel proyeksi tahunan
+    </div>
+    <div class="tl-header">
+      <span>Tahun</span>
+      <span style="text-align:right">Modal disetor</span>
+      <span style="text-align:right">Nilai investasi</span>
+      <span style="text-align:right">Keuntungan</span>
+      <span>Progres</span>
+    </div>
+    <div id="tl-body"></div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      Tips investasi untuk pemula
+    </div>
+    <div class="tips-grid">
+      <div class="tip-card">
+        <div class="tip-icon">⏰</div>
+        <div class="tip-title">Mulai lebih awal, hasilnya lebih besar</div>
+        <div class="tip-body">Investasi Rp 500.000/bulan mulai usia 25 vs 35 — selisih hasilnya bisa ratusan juta. Waktu adalah aset terbesar investor pemula.</div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🔄</div>
+        <div class="tip-title">Konsistensi lebih penting dari jumlah</div>
+        <div class="tip-body">Invest Rp 200.000 rutin tiap bulan selama 20 tahun jauh lebih baik dari Rp 5.000.000 sekali setahun tapi tidak konsisten.</div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🛡️</div>
+        <div class="tip-title">Dana darurat dulu, baru investasi</div>
+        <div class="tip-body">Jangan investasi sebelum punya dana darurat 3–6 bulan. Tanpa buffer, kamu akan terpaksa cairkan investasi di saat harga turun.</div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">📊</div>
+        <div class="tip-title">Diversifikasi sesuai profil risiko</div>
+        <div class="tip-body">Jangan taruh semua telur dalam satu keranjang. Sesuaikan portofolio dengan usia, tujuan, dan kemampuan menanggung risiko.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="verdict" id="verdict-box" style="background:var(--bg2);border:0.5px solid var(--border);">
+    <div class="verdict-title" id="verdict-title" style="color:var(--text);">Masukkan nominal investasi untuk melihat proyeksi.</div>
+    <div class="verdict-body" id="verdict-body" style="color:var(--text2);"></div>
+  </div>
+
+  <div class="footer">
+    Tool #4 dari 4 · Dibuat oleh <a href="https://youtube.com/@jujurfinansial" target="_blank">Jujur Finansial</a> · Gratis untuk viewers 🙌
+  </div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+  const fmt  = n => 'Rp\u00a0' + Math.round(n).toLocaleString('id-ID');
+  const fmtS = n => {
+    if (n >= 1e12) return 'Rp\u00a0' + (n/1e12).toFixed(1) + 'T';
+    if (n >= 1e9)  return 'Rp\u00a0' + (n/1e9).toFixed(1)  + 'M';
+    if (n >= 1e6)  return 'Rp\u00a0' + (n/1e6).toFixed(1)  + ' jt';
+    return fmt(n);
+  };
+
+  const INSTRUMEN = [
+    { id:'deposito',   label:'Deposito',            rate:5,  tip:'Aman, dijamin LPS. Return rendah tapi stabil. Cocok untuk pemula yang belum siap risiko.' },
+    { id:'reksadana',  label:'Reksa dana campuran',  rate:10, tip:'Dikelola manajer investasi. Risiko sedang, return moderat. Cocok untuk pemula yang ingin mulai investasi.' },
+    { id:'saham',      label:'Saham / indeks',       rate:15, tip:'Potensi return tertinggi jangka panjang. Fluktuatif jangka pendek. Untuk investor yang sabar dan siap naik-turun.' },
+    { id:'sukuk',      label:'Sukuk / obligasi',     rate:7,  tip:'Surat utang negara / korporasi. Return lebih tinggi dari deposito, risiko relatif rendah.' },
+    { id:'emas',       label:'Emas',                 rate:9,  tip:'Lindung nilai inflasi jangka panjang. Likuid, bisa mulai dari 1 gram. Tidak ada imbal hasil rutin.' },
+    { id:'custom',     label:'Custom (%)',            rate:12, tip:'Atur sendiri persentase return yang kamu targetkan dengan slider di atas.' },
+  ];
+
+  let activeIns = 'reksadana';
+  let chartObj  = null;
+
+  function buildInsGrid() {
+    document.getElementById('ins-grid').innerHTML = INSTRUMEN.map(i => `
+      <div class="ins-btn ${i.id === activeIns ? 'active' : ''}" onclick="selectIns('${i.id}')">
+        <div class="ins-btn-title">${i.label}</div>
+        <div class="ins-btn-rate">${i.id === 'custom' ? 'atur sendiri' : '~' + i.rate + '%/thn'}</div>
+      </div>`).join('');
+  }
+
+  function selectIns(id) {
+    activeIns = id;
+    const ins = INSTRUMEN.find(i => i.id === id);
+    if (id !== 'custom') {
+      document.getElementById('ret').value = ins.rate;
+      document.getElementById('ret-label').textContent = ins.rate + '%/thn';
+    }
+    document.getElementById('ins-tip').textContent = ins.tip;
+    buildInsGrid();
+    update();
+  }
+
+  function calcFV(modal, rutin, rateYear, tahun) {
+    const r = rateYear / 100 / 12;
+    const n = tahun * 12;
+    const fvModal = modal * Math.pow(1 + r, n);
+    const fvRunin = r > 0 ? rutin * ((Math.pow(1 + r, n) - 1) / r) : rutin * n;
+    return fvModal + fvRunin;
+  }
+
+  function update() {
+    const modal = parseFloat(document.getElementById('modal').value) || 0;
+    const rutin = parseFloat(document.getElementById('rutin').value) || 0;
+    const tahun = parseInt(document.getElementById('tahun').value);
+    const ret   = parseInt(document.getElementById('ret').value);
+
+    document.getElementById('tahun-label').textContent = tahun + ' tahun';
+    document.getElementById('ret-label').textContent   = ret + '%/thn';
+
+    const totalModal = modal + rutin * tahun * 12;
+    const nilaiAkhir = calcFV(modal, rutin, ret, tahun);
+    const keuntungan = Math.max(0, nilaiAkhir - totalModal);
+    const multiplier = totalModal > 0 ? (nilaiAkhir / totalModal).toFixed(1) : '0';
+    const rule72     = ret > 0 ? Math.round(72 / ret) : 0;
+
+    document.getElementById('r-total').textContent    = fmtS(nilaiAkhir);
+    document.getElementById('r-sub').textContent      = 'dalam ' + tahun + ' tahun';
+    document.getElementById('r-modal').textContent    = fmtS(totalModal);
+    document.getElementById('r-gain').textContent     = fmtS(keuntungan);
+    document.getElementById('r-gain-pct').textContent = multiplier + '\u00d7 dari modal';
+
+    const v5  = tahun >= 5  ? fmtS(calcFV(modal, rutin, ret, 5))  : null;
+    const v10 = tahun >= 10 ? fmtS(calcFV(modal, rutin, ret, 10)) : null;
+    const v20 = tahun >= 20 ? fmtS(calcFV(modal, rutin, ret, 20)) : null;
+    document.getElementById('m-5').textContent  = v5  || '< 5 tahun';
+    document.getElementById('m-10').textContent = v10 || '< 10 tahun';
+    document.getElementById('m-20').textContent = v20 || '< 20 tahun';
+    document.getElementById('m-double').textContent = rule72 + ' thn';
+
+    const labels = [], dataModal = [], dataGain = [];
+    for (let t = 0; t <= tahun; t++) {
+      labels.push('Thn ' + t);
+      const m = Math.round(modal + rutin * t * 12);
+      const v = Math.round(calcFV(modal, rutin, ret, t));
+      dataModal.push(m);
+      dataGain.push(Math.max(0, v - m));
+    }
+
+    if (chartObj) {
+      chartObj.data.labels = labels;
+      chartObj.data.datasets[0].data = dataModal;
+      chartObj.data.datasets[1].data = dataGain;
+      chartObj.update();
+    } else {
+      const ctx = document.getElementById('growth-chart').getContext('2d');
+      chartObj = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [
+            { label: 'Modal disetor', data: dataModal, backgroundColor: '#B4B2A9', stack: 'a' },
+            { label: 'Keuntungan',    data: dataGain,  backgroundColor: '#1D9E75', stack: 'a' },
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: { callbacks: { label: c => ' ' + c.dataset.label + ': ' + fmtS(c.raw) } }
+          },
+          scales: {
+            x: { stacked: true, grid: { display: false }, ticks: { font: { size: 11 }, color: '#9b9b96', maxTicksLimit: 10 } },
+            y: { stacked: true, grid: { color: 'rgba(0,0,0,0.05)' }, ticks: { font: { size: 11 }, color: '#9b9b96', callback: v => fmtS(v) } }
+          }
+        }
+      });
+    }
+
+    const tlEl  = document.getElementById('tl-body');
+    const step  = tahun <= 10 ? 1 : tahun <= 20 ? 2 : 5;
+    const maxV  = Math.round(calcFV(modal, rutin, ret, tahun));
+    let rows = '';
+    for (let t = 1; t <= tahun; t += step) {
+      const m = Math.round(modal + rutin * t * 12);
+      const v = Math.round(calcFV(modal, rutin, ret, t));
+      const g = Math.max(0, v - m);
+      const pM = maxV > 0 ? Math.round((m / maxV) * 100) : 0;
+      const pG = maxV > 0 ? Math.round((g / maxV) * 100) : 0;
+      rows += `<div class="tl-row">
+        <span class="tl-year">Thn ${t}</span>
+        <span class="tl-num">${fmtS(m)}</span>
+        <span class="tl-num">${fmtS(v)}</span>
+        <span class="tl-gain">+${fmtS(g)}</span>
+        <div class="tl-bar-wrap">
+          <div class="tl-bar"><div class="tl-fill-modal" style="width:${pM}%"></div></div>
+          <div class="tl-bar"><div class="tl-fill-gain"  style="width:${pG}%"></div></div>
+        </div>
+      </div>`;
+    }
+    tlEl.innerHTML = rows;
+
+    const vbox   = document.getElementById('verdict-box');
+    const vtitle = document.getElementById('verdict-title');
+    const vbody  = document.getElementById('verdict-body');
+
+    if (modal === 0 && rutin === 0) {
+      vbox.style.cssText = 'border-radius:12px;padding:1rem 1.25rem;margin-top:1rem;border:0.5px solid var(--border);background:var(--bg2);';
+      vtitle.style.color = 'var(--text)'; vtitle.textContent = 'Masukkan nominal investasi untuk melihat proyeksi.';
+      vbody.textContent = ''; return;
+    }
+
+    const mulNum = parseFloat(multiplier);
+    if (mulNum >= 5) {
+      vbox.style.cssText = 'border-radius:12px;padding:1rem 1.25rem;margin-top:1rem;border:0.5px solid #5DCAA5;background:#E1F5EE;';
+      vtitle.style.color = '#085041'; vtitle.textContent = '🚀 Potensi pertumbuhan luar biasa!';
+      vbody.style.color  = '#0F6E56';
+      vbody.textContent  = 'Dengan investasi ' + fmtS(rutin) + '/bulan selama ' + tahun + ' tahun di return ' + ret + '%/tahun, modalmu berpotensi tumbuh ' + multiplier + '\u00d7 menjadi ' + fmtS(nilaiAkhir) + '. Inilah kekuatan bunga majemuk — bekerja diam-diam tapi hasilnya nyata.';
+    } else if (mulNum >= 2) {
+      vbox.style.cssText = 'border-radius:12px;padding:1rem 1.25rem;margin-top:1rem;border:0.5px solid #5DCAA5;background:#E1F5EE;';
+      vtitle.style.color = '#085041'; vtitle.textContent = '✅ Pertumbuhan solid jangka panjang';
+      vbody.style.color  = '#0F6E56';
+      vbody.textContent  = 'Modal ' + fmtS(totalModal) + ' berpotensi tumbuh menjadi ' + fmtS(nilaiAkhir) + ' — ' + multiplier + '\u00d7 lipat. Keuntungan dari bunga majemuk: ' + fmtS(keuntungan) + '. Kuncinya: jangan berhenti di tengah jalan meski pasar sedang turun.';
+    } else {
+      vbox.style.cssText = 'border-radius:12px;padding:1rem 1.25rem;margin-top:1rem;border:0.5px solid #AFA9EC;background:#EEEDFE;';
+      vtitle.style.color = '#3C3489'; vtitle.textContent = '💡 Coba perpanjang jangka waktu atau naikkan setoran';
+      vbody.style.color  = '#534AB7';
+      vbody.textContent  = 'Bunga majemuk butuh waktu untuk bekerja optimal. Coba geser slider ke 10–15 tahun, atau naikkan setoran bulanan — hasilnya akan jauh berbeda. Mulai lebih awal selalu lebih baik dari mulai dengan jumlah lebih besar.';
+    }
+  }
+
+  buildInsGrid();
+  selectIns('reksadana');
+</script>
+</body>
+</html>
