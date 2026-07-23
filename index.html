@@ -12,10 +12,8 @@
     --text: #1a1a18; --text2: #6b6b67; --text3: #9b9b96;
     --border: rgba(0,0,0,0.10); --border2: rgba(0,0,0,0.18);
     --radius-md: 8px; --radius-lg: 12px; --radius-xl: 16px;
-    --teal-50:   #E1F5EE; --teal-100: #9FE1CB; --teal-200: #5DCAA5;
-    --teal-400:  #1D9E75; --teal-600: #0F6E56; --teal-800: #085041; --teal-900: #04342C;
-    --purple-50: #EEEDFE; --purple-200: #AFA9EC; --purple-400: #7F77DD;
-    --purple-600: #534AB7; --purple-800: #3C3489;
+    --emerald-50:  #E3F2ED; --emerald-100: #C3E4D9; --emerald-200: #86BFAE;
+    --emerald-400: #0B5C4E; --emerald-600: #094A3F; --emerald-800: #073D34; --emerald-900: #052A23;
     --green-50:  #EAF3DE; --green-400: #639922; --green-600: #3B6D11; --green-border: #97C459;
     --amber-50:  #FAEEDA; --amber-600: #854F0B; --amber-border: #EF9F27;
     --red-50:    #FCEBEB; --red-600:   #A32D2D; --red-border:   #F09595;
@@ -27,10 +25,8 @@
       --bg: #1e1e1c; --bg2: #2a2a27; --bg3: #232320;
       --text: #f0efe9; --text2: #a0a09a; --text3: #6b6b67;
       --border: rgba(255,255,255,0.10); --border2: rgba(255,255,255,0.20);
-      --teal-50:   #04342C; --teal-100: #085041; --teal-200: #0F6E56;
-      --teal-400:  #1D9E75; --teal-600: #5DCAA5; --teal-800: #9FE1CB; --teal-900: #E1F5EE;
-      --purple-50: #26215C; --purple-200: #534AB7; --purple-400: #7F77DD;
-      --purple-600: #AFA9EC; --purple-800: #CECBF6;
+      --emerald-50:  #0E2621; --emerald-100: #143D34; --emerald-200: #1F7A64;
+      --emerald-400: #2FAF8F; --emerald-600: #6FCBB0; --emerald-800: #A8E0CF; --emerald-900: #E3F2ED;
       --green-50:  #173404; --green-400: #97C459; --green-600: #C0DD97; --green-border: #3B6D11;
       --amber-50:  #412402; --amber-600: #FAC775; --amber-border: #854F0B;
       --red-50:    #501313; --red-600:   #F7C1C1; --red-border:   #A32D2D;
@@ -80,11 +76,11 @@
   }
   input[type="number"]::-webkit-outer-spin-button,
   input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; }
-  input[type="number"]:focus { outline: none; border-color: var(--teal-400); }
+  input[type="number"]:focus { outline: none; border-color: var(--emerald-400); }
 
   .slider-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
   .slider-row label { font-size: 13px; color: var(--text2); flex: 0 0 180px; }
-  input[type="range"] { flex: 1; height: 4px; accent-color: var(--teal-400); cursor: pointer; }
+  input[type="range"] { flex: 1; height: 4px; accent-color: var(--emerald-400); cursor: pointer; }
   .slider-val { font-size: 14px; font-weight: 600; color: var(--text); min-width: 56px; text-align: right; }
 
   .ins-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
@@ -93,21 +89,21 @@
     border-radius: var(--radius-md); cursor: pointer; background: var(--bg2); transition: all .15s;
   }
   .ins-btn:hover { background: var(--bg3); }
-  .ins-btn.active { background: var(--teal-50); border-color: var(--teal-200); }
+  .ins-btn.active { background: var(--emerald-50); border-color: var(--emerald-200); }
   .ins-btn-title { font-size: 13px; font-weight: 600; color: var(--text); }
-  .ins-btn.active .ins-btn-title { color: var(--teal-800); }
+  .ins-btn.active .ins-btn-title { color: var(--emerald-800); }
   .ins-btn-rate { font-size: 11px; color: var(--text3); margin-top: 3px; }
-  .ins-btn.active .ins-btn-rate { color: var(--teal-600); }
+  .ins-btn.active .ins-btn-rate { color: var(--emerald-600); }
   .ins-tip { font-size: 12px; color: var(--text3); line-height: 1.5; margin-top: 4px; }
 
   .result-box {
-    background: var(--teal-50); border: 0.5px solid var(--teal-200);
+    background: var(--emerald-50); border: 0.5px solid var(--emerald-200);
     border-radius: var(--radius-lg); padding: 1.25rem; margin-bottom: 1rem;
     display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;
   }
-  .res-label { font-size: 11px; font-weight: 600; color: var(--teal-600); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 6px; }
-  .res-amount { font-size: 22px; font-weight: 700; color: var(--teal-800); }
-  .res-sub { font-size: 12px; color: var(--teal-400); margin-top: 3px; }
+  .res-label { font-size: 11px; font-weight: 600; color: var(--emerald-600); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 6px; }
+  .res-amount { font-size: 22px; font-weight: 700; color: var(--emerald-800); }
+  .res-sub { font-size: 12px; color: var(--emerald-400); margin-top: 3px; }
 
   .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 1rem; }
   .metric { background: var(--bg2); border-radius: var(--radius-md); padding: 12px 14px; }
@@ -134,11 +130,11 @@
   .tl-row:last-child { border-bottom: none; }
   .tl-year { color: var(--text2); }
   .tl-num { text-align: right; font-weight: 500; color: var(--text); }
-  .tl-gain { text-align: right; font-weight: 500; color: var(--teal-600); }
+  .tl-gain { text-align: right; font-weight: 500; color: var(--emerald-600); }
   .tl-bar-wrap { display: flex; flex-direction: column; gap: 2px; }
   .tl-bar { height: 6px; background: var(--bg2); border-radius: 3px; overflow: hidden; }
   .tl-fill-modal { height: 100%; border-radius: 3px; background: var(--gray-200); }
-  .tl-fill-gain  { height: 100%; border-radius: 3px; background: var(--teal-400); }
+  .tl-fill-gain  { height: 100%; border-radius: 3px; background: var(--emerald-400); }
 
   .tips-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .tip-card { background: var(--bg2); border-radius: var(--radius-md); padding: 12px 14px; }
@@ -151,7 +147,7 @@
   .verdict-body { font-size: 13px; line-height: 1.6; }
 
   .footer { text-align: center; margin-top: 2rem; font-size: 12px; color: var(--text3); }
-  .footer a { color: var(--teal-400); text-decoration: none; }
+  .footer a { color: var(--emerald-400); text-decoration: none; }
   .footer a:hover { text-decoration: underline; }
 
   @media (max-width: 560px) {
@@ -182,6 +178,8 @@
     <p>Simulasikan pertumbuhan investasimu dengan kekuatan bunga majemuk — lihat berapa hasilnya dalam 5, 10, atau 20 tahun.</p>
   </div>
 
+  <div class="verdict" id="dd-nudge" style="display:none;border:0.5px solid var(--amber-border);background:var(--amber-50);color:var(--amber-600);"></div>
+
   <div class="section">
     <div class="section-title">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
@@ -207,6 +205,7 @@
         <input type="number" id="rutin" value="500000" min="0" step="50000" oninput="update()">
       </div>
     </div>
+    <p class="ins-tip" id="ins-hint" style="margin:-6px 0 4px;"></p>
     <div class="slider-row">
       <label for="tahun">Jangka waktu</label>
       <input type="range" id="tahun" min="1" max="30" value="10" step="1" oninput="update()">
@@ -273,7 +272,7 @@
     </div>
     <div class="legend">
       <span class="legend-item"><span class="legend-box" style="background:#B4B2A9;"></span>Modal disetor</span>
-      <span class="legend-item"><span class="legend-box" style="background:#1D9E75;"></span>Keuntungan bunga majemuk</span>
+      <span class="legend-item"><span class="legend-box" style="background:var(--emerald-400);"></span>Keuntungan bunga majemuk</span>
     </div>
     <div style="position:relative;width:100%;height:240px;">
       <canvas id="growth-chart"
@@ -335,6 +334,7 @@
 
   <div class="footer">
     Tool #4 dari 4 · Dibuat oleh <a href="https://youtube.com/@jujurfinansial" target="_blank">Jujur Finansial</a> · Gratis untuk viewers 🙌
+    <br><span style="opacity:.8">🔒 Data kamu cuma tersimpan di browser ini — nggak dikirim atau disimpan di server kami.</span>
   </div>
 
 </div>
@@ -349,6 +349,22 @@
     return fmt(n);
   };
 
+  // === Jujur Finansial: shared data (localStorage, 1 origin dipakai semua tool) ===
+  const JF_KEY = 'jf_data';
+  function jfLoad() {
+    try {
+      const raw = localStorage.getItem(JF_KEY);
+      return raw ? JSON.parse(raw) : {};
+    } catch (e) { return {}; }
+  }
+  function jfSave(section, data) {
+    try {
+      const all = jfLoad();
+      all[section] = Object.assign({}, all[section] || {}, data, { updated_at: new Date().toISOString() });
+      localStorage.setItem(JF_KEY, JSON.stringify(all));
+    } catch (e) { /* storage penuh/nonaktif -> tool tetap jalan normal tanpa simpan */ }
+  }
+
   const INSTRUMEN = [
     { id:'deposito',   label:'Deposito',            rate:5,  tip:'Aman, dijamin LPS. Return rendah tapi stabil. Cocok untuk pemula yang belum siap risiko.' },
     { id:'reksadana',  label:'Reksa dana campuran',  rate:10, tip:'Dikelola manajer investasi. Risiko sedang, return moderat. Cocok untuk pemula yang ingin mulai investasi.' },
@@ -360,6 +376,29 @@
 
   let activeIns = 'reksadana';
   let chartObj  = null;
+
+  function loadSavedInputs() {
+    const all = jfLoad();
+    const inv = all.investasi;
+    if (inv) {
+      if (inv.modal != null) document.getElementById('modal').value = inv.modal;
+      if (inv.rutin != null) document.getElementById('rutin').value = inv.rutin;
+      if (inv.tahun != null) document.getElementById('tahun').value = inv.tahun;
+      if (inv.ret != null)   document.getElementById('ret').value   = inv.ret;
+      if (inv.active_ins) activeIns = inv.active_ins;
+    } else if (all.gaji && all.gaji.sisa > 0) {
+      // belum pernah pakai -> saranin setoran rutin dari sisa bulanan di Kalkulator Gaji
+      document.getElementById('rutin').value = Math.round(all.gaji.sisa);
+      document.getElementById('ins-hint').textContent = 'Disarankan dari sisa bulanan di Kalkulator Gaji kamu: ' + fmtS(all.gaji.sisa) + ' — boleh diubah.';
+    }
+    // Nudge kalau dana darurat (Tool 3) belum tercapai -> jangan block, cuma diingetin
+    const dd = all.dana_darurat;
+    if (dd && dd.tercapai === false) {
+      const nudge = document.getElementById('dd-nudge');
+      nudge.style.display = 'block';
+      nudge.textContent = '⚠️ Dana darurat kamu (' + fmtS(dd.target) + ') belum tercapai — masih kurang ' + fmtS(dd.kurang) + '. Pertimbangkan prioritaskan itu dulu sebelum investasi agresif.';
+    }
+  }
 
   function buildInsGrid() {
     document.getElementById('ins-grid').innerHTML = INSTRUMEN.map(i => `
@@ -404,6 +443,16 @@
     const multiplier = totalModal > 0 ? (nilaiAkhir / totalModal).toFixed(1) : '0';
     const rule72     = ret > 0 ? Math.round(72 / ret) : 0;
 
+    // Simpan state sendiri (biar nggak reset pas refresh)
+    jfSave('investasi', {
+      modal: modal,
+      rutin: rutin,
+      tahun: tahun,
+      ret: ret,
+      active_ins: activeIns,
+      nilai_akhir: nilaiAkhir
+    });
+
     document.getElementById('r-total').textContent    = fmtS(nilaiAkhir);
     document.getElementById('r-sub').textContent      = 'dalam ' + tahun + ' tahun';
     document.getElementById('r-modal').textContent    = fmtS(totalModal);
@@ -440,7 +489,7 @@
           labels,
           datasets: [
             { label: 'Modal disetor', data: dataModal, backgroundColor: '#B4B2A9', stack: 'a' },
-            { label: 'Keuntungan',    data: dataGain,  backgroundColor: '#1D9E75', stack: 'a' },
+            { label: 'Keuntungan',    data: dataGain,  backgroundColor: '#0B5C4E', stack: 'a' },
           ]
         },
         options: {
@@ -492,25 +541,26 @@
 
     const mulNum = parseFloat(multiplier);
     if (mulNum >= 5) {
-      vbox.style.cssText = 'border-radius:12px;padding:1rem 1.25rem;margin-top:1rem;border:0.5px solid #5DCAA5;background:#E1F5EE;';
-      vtitle.style.color = '#085041'; vtitle.textContent = '🚀 Potensi pertumbuhan luar biasa!';
-      vbody.style.color  = '#0F6E56';
+      vbox.style.cssText = 'border-radius:12px;padding:1rem 1.25rem;margin-top:1rem;border:0.5px solid var(--emerald-200);background:var(--emerald-50);';
+      vtitle.style.color = 'var(--emerald-800)'; vtitle.textContent = '🚀 Potensi pertumbuhan luar biasa!';
+      vbody.style.color  = 'var(--emerald-600)';
       vbody.textContent  = 'Dengan investasi ' + fmtS(rutin) + '/bulan selama ' + tahun + ' tahun di return ' + ret + '%/tahun, modalmu berpotensi tumbuh ' + multiplier + '\u00d7 menjadi ' + fmtS(nilaiAkhir) + '. Inilah kekuatan bunga majemuk — bekerja diam-diam tapi hasilnya nyata.';
     } else if (mulNum >= 2) {
-      vbox.style.cssText = 'border-radius:12px;padding:1rem 1.25rem;margin-top:1rem;border:0.5px solid #5DCAA5;background:#E1F5EE;';
-      vtitle.style.color = '#085041'; vtitle.textContent = '✅ Pertumbuhan solid jangka panjang';
-      vbody.style.color  = '#0F6E56';
+      vbox.style.cssText = 'border-radius:12px;padding:1rem 1.25rem;margin-top:1rem;border:0.5px solid var(--emerald-200);background:var(--emerald-50);';
+      vtitle.style.color = 'var(--emerald-800)'; vtitle.textContent = '✅ Pertumbuhan solid jangka panjang';
+      vbody.style.color  = 'var(--emerald-600)';
       vbody.textContent  = 'Modal ' + fmtS(totalModal) + ' berpotensi tumbuh menjadi ' + fmtS(nilaiAkhir) + ' — ' + multiplier + '\u00d7 lipat. Keuntungan dari bunga majemuk: ' + fmtS(keuntungan) + '. Kuncinya: jangan berhenti di tengah jalan meski pasar sedang turun.';
     } else {
-      vbox.style.cssText = 'border-radius:12px;padding:1rem 1.25rem;margin-top:1rem;border:0.5px solid #AFA9EC;background:#EEEDFE;';
-      vtitle.style.color = '#3C3489'; vtitle.textContent = '💡 Coba perpanjang jangka waktu atau naikkan setoran';
-      vbody.style.color  = '#534AB7';
+      vbox.style.cssText = 'border-radius:12px;padding:1rem 1.25rem;margin-top:1rem;border:0.5px solid var(--amber-border);background:var(--amber-50);';
+      vtitle.style.color = 'var(--amber-600)'; vtitle.textContent = '💡 Coba perpanjang jangka waktu atau naikkan setoran';
+      vbody.style.color  = 'var(--amber-600)';
       vbody.textContent  = 'Bunga majemuk butuh waktu untuk bekerja optimal. Coba geser slider ke 10–15 tahun, atau naikkan setoran bulanan — hasilnya akan jauh berbeda. Mulai lebih awal selalu lebih baik dari mulai dengan jumlah lebih besar.';
     }
   }
 
+  loadSavedInputs();
   buildInsGrid();
-  selectIns('reksadana');
+  selectIns(activeIns);
 </script>
 </body>
 </html>
